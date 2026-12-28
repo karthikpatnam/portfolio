@@ -1,0 +1,141 @@
+/* ==================== PORTFOLIO DATA & SHARED STATE ==================== */
+// Replace each project's githubUrl (repo link) and liveUrl (deployed URL) below.
+// Leaving liveUrl as "" shows a "coming soon" toast until you paste the real URL.
+const projects = [
+    {
+        title: "Grocerease",
+        categories: ["AI / ML", "Full Stack"],
+        num: "01",
+        featured: true,
+        description: "AI-driven grocery product simplifying smart lists, meal planning, and inventory tracking.",
+        icon: "shopping-cart",
+        githubUrl: "https://github.com/karthikpatnam/Grocerease",
+        liveUrl: "",
+    },
+    {
+        title: "InsparX",
+        categories: ["AI / ML", "Full Stack"],
+        num: "02",
+        featured: false,
+        description: "Innovation & discovery platform helping builders uncover ideas and collaborate faster.",
+        icon: "compass",
+        githubUrl: "https://github.com/karthikpatnam/InsparX",
+        liveUrl: "",
+    },
+    {
+        title: "AI Health Analyzer",
+        categories: ["AI / ML", "Computer Vision"],
+        num: "03",
+        featured: false,
+        description: "Machine learning health diagnostics tool providing fast, accessible visual and data insights.",
+        icon: "activity",
+        githubUrl: "https://github.com/karthikpatnam/AI-usage-Analyzer",
+        liveUrl: "",
+    },
+    {
+        title: "Pitch Mirror",
+        categories: ["AI / ML", "Computer Vision"],
+        num: "04",
+        featured: false,
+        description: "AI pitch coach & presentation analyzer delivering real-time feedback on delivery and presence.",
+        icon: "presentation",
+        githubUrl: "https://github.com/karthikpatnam/PitchMirror",
+        liveUrl: "",
+    },
+    {
+        title: "StressSense",
+        categories: ["AI / ML"],
+        num: "05",
+        featured: false,
+        description: "Stress detection & analytics engine designed to surface actionable wellbeing patterns.",
+        icon: "brain",
+        githubUrl: "https://github.com/karthikpatnam/Stress-Sense",
+        liveUrl: "",
+    },
+    {
+        title: "Voice Agent",
+        categories: ["AI / ML"],
+        num: "06",
+        featured: false,
+        description: "Conversational voice AI agent capable of natural, low-latency multi-turn interactions.",
+        icon: "mic",
+        githubUrl: "",
+        liveUrl: "",
+    },
+    {
+        title: "Visiting Card Agent",
+        categories: ["AI / ML", "Computer Vision"],
+        num: "07",
+        featured: false,
+        description: "Automated visiting card parser & AI agent for instant contact extraction and organization.",
+        icon: "id-card",
+        githubUrl: "",
+        liveUrl: "",
+    },
+    {
+        title: "Campus Cred",
+        categories: ["Finance & Payments", "Full Stack"],
+        num: "08",
+        featured: false,
+        description: "Campus credential & rewards platform streamlining student payments and perks.",
+        icon: "credit-card",
+        githubUrl: "https://github.com/karthikpatnam/Campus_Cred",
+        liveUrl: "",
+    },
+    {
+        title: "AutoShield",
+        categories: ["AI / ML", "Computer Vision"],
+        num: "09",
+        featured: false,
+        description: "Intelligent protection & detection system leveraging computer vision for real-time alerts.",
+        icon: "shield-check",
+        githubUrl: "https://github.com/karthikpatnam/Astro-shield",
+        liveUrl: "",
+    },
+    {
+        title: "Open 3D (Robotics & Data Annotation)",
+        categories: ["Computer Vision"],
+        num: "10",
+        featured: false,
+        description: "Robotics & 3D data annotation pipeline engineered for high-precision perception datasets.",
+        icon: "box",
+        githubUrl: "https://github.com/karthikpatnam/Visualization-and-Basic-Measurements-of-3D-Environments-using-Open3D",
+        liveUrl: "",
+    },
+    {
+        title: "BanarasSutr Website",
+        categories: ["Front End", "Full Stack"],
+        num: "11",
+        featured: false,
+        description: "E-commerce & brand experience website blending rich visual storytelling with fast performance.",
+        icon: "globe",
+        githubUrl: "",
+        liveUrl: "",
+    },
+];
+
+const categories = [
+    "All",
+    "AI / ML",
+    "Computer Vision",
+    "Finance & Payments",
+    "Front End",
+    "Full Stack",
+];
+
+const marqueeItems = [
+    "Product Management",
+    "Agentic AI Engineer",
+    "Full Stack Developer",
+    "Data Analyst",
+];
+
+const CONTACT_EMAIL = "karthikpatnam18@gmail.com";
+
+const appState = {
+    activeCategory: "All",
+    activeProjectIndex: 0,
+    lastFocusedElement: null,
+    toastTimer: null,
+    activeSectionId: "",
+};

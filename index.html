@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Karthik Patnam — Product Management, Agentic AI Engineer, and Full-Stack Developer turning open-ended questions into working software.">
+    <title>Karthik Patnam — ? / Product &amp; AI Engineer</title>
+
+    <!-- Tailwind CSS CDN & Theme Config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind.config.js"></script>
+
+    <!-- Google Fonts: Space Grotesk, JetBrains Mono & Caveat (handwritten accent) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body class="font-display antialiased selection:bg-chalk selection:text-void">
+
+    <!-- Subtle full-viewport film grain texture -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Keyboard skip link -->
+    <a href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:bg-chalk focus:text-void focus:font-mono focus:text-xs focus:uppercase focus:tracking-wider">
+        Skip to content
+    </a>
+
+    <!-- ==================== 1. TOP NAVIGATION BAR ==================== -->
+    <header id="siteHeader"
+        class="fixed top-0 left-0 right-0 z-40 bg-void/75 backdrop-blur-sm border-b border-[var(--border-subtle)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+            <!-- Left: Brand -->
+            <a href="#top"
+                class="group font-mono text-xs sm:text-[13px] tracking-[0.14em] font-semibold text-chalk flex items-center gap-2.5 shrink-0">
+                <span
+                    class="w-7 h-7 border border-chalk bg-chalk text-void flex items-center justify-center text-xs font-bold transition-colors group-hover:bg-void group-hover:text-chalk">KP</span>
+                <span>
+                    <span class="hidden lg:inline">KARTHIK PATNAM</span>
+                </span>
+            </a>
+
+            <!-- Center: Minimalist Navigation Links -->
+            <nav aria-label="Primary navigation"
+                class="hidden md:flex items-center gap-5 lg:gap-8 font-mono text-xs uppercase tracking-[0.12em] whitespace-nowrap shrink-0">
+                <a href="#work" data-nav-link="work" class="nav-link">Work</a>
+                <a href="#journey" data-nav-link="journey" class="nav-link">Journey</a>
+                <a href="#about" data-nav-link="about" class="nav-link">About</a>
+                <a href="#why-me" data-nav-link="why-me" class="nav-link">Why Me?</a>
+            </nav>
+
+            <!-- Right: Resume CTA & Mobile Toggle -->
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a href="Resume_v08.pdf" target="_blank" rel="noopener noreferrer"
+                    class="group h-9 px-4 border border-chalk/85 hover:border-chalk bg-transparent hover:bg-chalk text-chalk hover:text-void font-mono text-[11px] sm:text-xs uppercase tracking-[0.12em] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+                    <span>Resume</span>
+                    <i data-lucide="arrow-up-right"
+                        class="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+                </a>
+                <button id="mobileMenuBtn" type="button"
+                    class="md:hidden h-9 w-9 border border-[var(--border-default)] hover:border-chalk text-chalk flex items-center justify-center transition-colors"
+                    aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <i id="mobileMenuIcon" data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Scroll progress hairline -->
+        <div class="absolute bottom-0 left-0 right-0 h-[1.5px] bg-transparent pointer-events-none" aria-hidden="true">
+            <div id="scrollProgress" class="h-full bg-chalk origin-left scale-x-0 will-change-transform"></div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileMenu" class="md:hidden border-t border-[var(--border-subtle)] bg-void/95 backdrop-blur-md">
+            <div>
+                <nav aria-label="Mobile navigation"
+                    class="px-5 py-4 space-y-1 font-mono text-xs uppercase tracking-[0.12em]">
+                    <a href="#work"
+                        class="mobile-nav-link flex items-center justify-between py-3 border-b border-[var(--border-subtle)] text-secondary hover:text-chalk transition-colors">
+                        <span>Work</span>
+                        <span class="text-muted tabular-nums">01</span>
+                    </a>
+                    <a href="#journey"
+                        class="mobile-nav-link flex items-center justify-between py-3 border-b border-[var(--border-subtle)] text-secondary hover:text-chalk transition-colors">
+                        <span>Journey</span>
+                        <span class="text-muted tabular-nums">02</span>
+                    </a>
+                    <a href="#about"
+                        class="mobile-nav-link flex items-center justify-between py-3 border-b border-[var(--border-subtle)] text-secondary hover:text-chalk transition-colors">
+                        <span>About</span>
+                        <span class="text-muted tabular-nums">03</span>
+                    </a>
+                    <a href="#why-me"
+                        class="mobile-nav-link flex items-center justify-between py-3 text-secondary hover:text-chalk transition-colors">
+                        <span>Why Me?</span>
+                        <span class="text-muted tabular-nums">04</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <main id="main-content">
+        <section id="top"
+            class="relative pt-16 sm:pt-[72px] pb-6 sm:pb-8 min-h-[calc(100vh-80px)] flex flex-col justify-between overflow-x-clip">
+            <!-- Subtle editorial grid background -->
+            <div class="hero-grid-bg absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-10 md:py-16">
+                <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-8 lg:gap-12">
+
+                    <!-- Left Column: Typography & Primary Actions -->
+                    <div class="md:col-span-7 min-w-0 space-y-6 sm:space-y-8">
+                        <!-- Bold Display Headline -->
+                        <div class="hero-enter hero-enter-d1">
+                            <h1 id="heroHeadline"
+                                class="hero-headline font-display font-bold uppercase text-chalk tracking-[-0.035em] leading-[0.98] text-[clamp(2.5rem,5vw,4.5rem)] cursor-default">
+                                BUILDING<br>
+                                PRODUCTS<br>
+                                TO SOLVE<br>
+                                <span id="problemsLineWrap"
+                                    class="problems-line-wrap relative inline-block pb-2.5 sm:pb-3.5">
+                                    PROBLEMS.
+                                    <!-- Expressive hand-drawn SVG ink underline (re-draws on hover) -->
+                                    <svg id="heroUnderline"
+                                        class="hero-underline is-intro-draw absolute bottom-0 left-0 w-full h-3 sm:h-4 overflow-visible"
+                                        viewBox="0 0 380 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                                        <path d="M2 10.5C68 3 132 13 206 6.2C278 0 330 11.2 378 4.8" stroke="#f4f4f0"
+                                            stroke-width="2.6" stroke-linecap="round" />
+                                    </svg>
+                                </span>
+                            </h1>
+                        </div>
+
+                        <!-- Editorial Subtext + Handwritten Ink Note -->
+                        <div class="hero-enter hero-enter-d2 space-y-2.5 max-w-[48ch]">
+                            <p class="text-base sm:text-[17.5px] text-secondary leading-[1.68] font-normal">
+                                Turning open-ended questions into intelligent software, agentic AI workflows, and crisp
+                                full-stack products.
+                            </p>
+                            <p
+                                class="font-hand text-2xl sm:text-[26px] text-chalk/85 -rotate-1 origin-left inline-block">
+                                curiosity first, code second →
+                            </p>
+                        </div>
+
+                        <!-- Primary & Secondary CTAs -->
+                        <div class="hero-enter hero-enter-d3 pt-1 flex flex-wrap items-center gap-3 sm:gap-4">
+                            <button type="button" onclick="openAskModal()"
+                                class="ask-me-btn h-11 sm:h-12 px-5 sm:px-7 font-mono text-[11px] sm:text-[13px] font-semibold tracking-[0.11em] uppercase inline-flex items-center gap-2.5 sm:gap-3 cursor-pointer">
+                                <span>Ask Me ?</span>
+                                <i data-lucide="corner-down-left" class="w-4 h-4"></i>
+                            </button>
+
+                            <a href="#work"
+                                class="group btn-ghost h-11 sm:h-12 px-4 sm:px-6 font-mono text-[11px] sm:text-[13px] uppercase tracking-[0.11em] inline-flex items-center gap-2 sm:gap-2.5">
+                                <span>Explore Work</span>
+                                <i data-lucide="arrow-down"
+                                    class="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive 3D Flip Card ("Who Am I ?") -->
+                    <div class="md:col-span-5 flex justify-center md:justify-end hero-enter hero-enter-d2">
+                        <div id="specimenFlipStage"
+                            class="flip-stage relative w-full max-w-[380px] mx-auto md:ml-auto md:mr-0 min-h-[360px] md:min-h-[340px] lg:min-h-[420px] aspect-[4/5]">
+                            <div id="specimenFlipCard" class="flip-card relative w-full h-full">
+
+                                <!-- FRONT FACE: Hand-drawn ? specimen -->
+                                <button type="button" id="specimenPlate"
+                                    aria-label="Who am I? Tap to flip card and reveal details" aria-expanded="false"
+                                    aria-controls="specimenBack"
+                                    class="flip-face flip-front specimen-plate group w-full h-full p-5 sm:p-6 flex flex-col justify-between text-left cursor-pointer">
+                                    <!-- Corner registration crosshairs -->
+                                    <span
+                                        class="pointer-events-none absolute -top-[1px] -left-[1px] w-3 h-3 border-t border-l border-chalk/70"
+                                        aria-hidden="true"></span>
+                                    <span
+                                        class="pointer-events-none absolute -top-[1px] -right-[1px] w-3 h-3 border-t border-r border-chalk/70"
+                                        aria-hidden="true"></span>
+                                    <span
+                                        class="pointer-events-none absolute -bottom-[1px] -left-[1px] w-3 h-3 border-b border-l border-chalk/70"
+                                        aria-hidden="true"></span>
+                                    <span
+                                        class="pointer-events-none absolute -bottom-[1px] -right-[1px] w-3 h-3 border-b border-r border-chalk/70"
+                                        aria-hidden="true"></span>
+
+                                    <!-- Plate header metadata -->
+                                    <div
+                                        class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+
+                                        <span class="text-secondary group-hover:text-chalk transition-colors">WHO AM I
+                                            ?</span>
+                                    </div>
+
+                                    <!-- Hand-drawn scribbled question mark SVG -->
+                                    <div id="scribbleParallax"
+                                        class="specimen-svg-wrap relative flex-1 flex items-center justify-center my-2">
+                                        <svg id="scribbleSvg" viewBox="0 0 320 420"
+                                            class="w-full h-full max-h-[340px] overflow-visible" aria-hidden="true">
+                                            <!-- Hook / Main overlapping scribbled strokes -->
+                                            <g stroke-width="1.35" opacity="0.96">
+                                                <path class="scribble-stroke"
+                                                    d="M62 128 C58 55, 130 24, 198 36 C268 48, 286 112, 248 166 C214 214, 152 216, 152 288" />
+                                                <path class="scribble-stroke"
+                                                    d="M74 142 C48 64, 118 16, 204 28 C278 38, 294 124, 242 178 C202 220, 162 210, 158 296" />
+                                                <path class="scribble-stroke"
+                                                    d="M88 122 C74 44, 152 22, 214 48 C274 74, 268 148, 224 188 C184 224, 144 228, 146 284" />
+                                                <path class="scribble-stroke"
+                                                    d="M56 150 C62 72, 112 36, 186 40 C262 44, 276 102, 254 152 C228 208, 168 204, 164 292" />
+                                                <path class="scribble-stroke"
+                                                    d="M80 158 C68 88, 128 32, 206 42 C258 49, 282 118, 236 174 C194 226, 148 220, 148 302" />
+                                                <path class="scribble-stroke"
+                                                    d="M94 138 C82 62, 142 30, 196 34 C284 40, 274 136, 228 182 C190 218, 158 232, 154 278" />
+                                                <path class="scribble-stroke"
+                                                    d="M68 118 C88 40, 162 18, 222 44 C288 72, 264 158, 218 192 C176 224, 152 212, 150 294" />
+                                                <path class="scribble-stroke"
+                                                    d="M78 166 C56 96, 108 46, 178 44 C248 42, 272 98, 240 162 C208 226, 160 226, 160 286" />
+                                                <path class="scribble-stroke"
+                                                    d="M104 114 C96 52, 158 26, 210 38 C264 50, 288 128, 232 170 C186 206, 140 218, 144 298" />
+                                                <path class="scribble-stroke"
+                                                    d="M64 134 C54 78, 122 28, 192 32 C270 36, 268 118, 246 158 C220 206, 172 218, 156 290" />
+                                            </g>
+                                            <!-- Loose scribble wisps on left curve & stem -->
+                                            <g stroke-width="0.95" opacity="0.72">
+                                                <path class="scribble-stroke" d="M62 126 C64 148, 60 168, 68 184" />
+                                                <path class="scribble-stroke" d="M76 112 C72 138, 78 164, 72 188" />
+                                                <path class="scribble-stroke" d="M90 104 C88 134, 84 156, 86 176" />
+                                                <path class="scribble-stroke" d="M142 224 C138 250, 144 276, 140 298" />
+                                                <path class="scribble-stroke" d="M168 214 C172 242, 164 268, 166 294" />
+                                                <path class="scribble-stroke" d="M154 202 C158 232, 148 264, 152 308" />
+                                            </g>
+                                            <!-- Lower dot: dense tangled oval loops -->
+                                            <g stroke-width="1.28" opacity="0.96">
+                                                <path class="scribble-stroke"
+                                                    d="M150 338 C122 338, 114 366, 128 386 C144 408, 182 404, 192 378 C200 354, 178 334, 150 338" />
+                                                <path class="scribble-stroke"
+                                                    d="M156 334 C128 342, 118 372, 134 390 C154 412, 188 396, 194 370 C198 344, 174 330, 146 342" />
+                                                <path class="scribble-stroke"
+                                                    d="M144 344 C120 352, 122 382, 142 396 C164 410, 194 388, 186 362 C178 338, 154 332, 138 352" />
+                                                <path class="scribble-stroke"
+                                                    d="M162 342 C136 332, 112 358, 126 382 C138 402, 174 408, 188 382 C198 362, 180 342, 152 340" />
+                                                <path class="scribble-stroke"
+                                                    d="M148 348 C130 354, 128 378, 146 390 C166 402, 186 382, 180 364 C174 348, 156 342, 140 358" />
+                                                <path class="scribble-stroke"
+                                                    d="M152 352 C136 356, 136 376, 152 384 C168 392, 178 374, 172 360 C166 348, 146 348, 144 366" />
+                                            </g>
+                                        </svg>
+                                    </div>
+
+                                    <!-- Plate footer -->
+                                    <div
+                                        class="flex items-end justify-between border-t border-[var(--border-subtle)] pt-3">
+                                        <span
+                                            class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">IDENTITY
+                                            SPECIMEN</span>
+                                        <span
+                                            class="font-hand text-[22px] leading-none text-chalk/85 group-hover:text-chalk rotate-2 transition-transform duration-200 group-hover:rotate-0">tap
+                                            to flip &rarr;</span>
+                                    </div>
+                                </button>
+
+                                <!-- BACK FACE: Identity Answer -->
+                                <div id="specimenBack" aria-hidden="true" inert
+                                    class="flip-face flip-back specimen-plate-back w-full h-full p-4 sm:p-6 flex flex-col justify-between text-left overflow-y-auto no-scrollbar">
+                                    <!-- Corner registration crosshairs -->
+                                    <span
+                                        class="pointer-events-none absolute -top-[1px] -left-[1px] w-3 h-3 border-t border-l border-chalk"
+                                        aria-hidden="true"></span>
+                                    <span
+                                        class="pointer-events-none absolute -top-[1px] -right-[1px] w-3 h-3 border-t border-r border-chalk"
+                                        aria-hidden="true"></span>
+                                    <span
+                                        class="pointer-events-none absolute -bottom-[1px] -left-[1px] w-3 h-3 border-b border-l border-chalk"
+                                        aria-hidden="true"></span>
+                                    <span
+                                        class="pointer-events-none absolute -bottom-[1px] -right-[1px] w-3 h-3 border-b border-r border-chalk"
+                                        aria-hidden="true"></span>
+
+                                    <!-- Back header -->
+                                    <div
+                                        class="flex items-center justify-between pb-3 border-b border-dashed border-[var(--border-default)] font-mono text-[11px] uppercase tracking-[0.14em]">
+
+                                        <span class="px-2 py-0.5 bg-chalk text-void font-semibold">IDENTITY</span>
+                                    </div>
+
+                                    <!-- Identity Answer Body -->
+                                    <div class="my-auto py-4 space-y-4">
+                                        <div>
+
+                                            <h2
+                                                class="font-display text-2xl sm:text-[26px] font-bold text-chalk leading-[1.08] tracking-[-0.025em] uppercase">
+                                                Karthik Patnam
+                                            </h2>
+                                            <p class="font-mono text-xs text-secondary mt-1 tracking-[0.04em]">
+                                                Product &amp; AI Engineer
+                                            </p>
+                                        </div>
+
+                                        <p class="text-[13.5px] sm:text-sm text-secondary leading-[1.62]">
+                                            Final-year B.Tech student at <span class="text-chalk font-semibold">SRM
+                                                University-AP</span> turning open-ended questions into agentic AI
+                                            workflows, computer vision tools, and crisp full-stack products.
+                                        </p>
+
+                                        <dl
+                                            class="divide-y divide-[var(--border-subtle)] border-y border-[var(--border-subtle)] font-mono text-[11px]">
+                                            <div class="py-2 flex items-center justify-between gap-2">
+                                                <dt class="text-muted uppercase tracking-[0.08em]">Focus</dt>
+                                                <dd class="text-chalk text-right">Product · AI · Full-Stack</dd>
+                                            </div>
+                                            <div class="py-2 flex items-center justify-between gap-2">
+                                                <dt class="text-muted uppercase tracking-[0.08em]">Class</dt>
+                                                <dd class="text-chalk text-right tabular-nums">B.Tech · 2026</dd>
+                                            </div>
+                                            <div class="py-2 flex items-center justify-between gap-2">
+                                                <dt class="text-muted uppercase tracking-[0.08em]">Creds</dt>
+                                                <dd class="text-chalk text-right">JNCIA-Junos · McKinsey</dd>
+                                            </div>
+                                            <div class="py-2 flex items-center justify-between gap-2">
+                                                <dt class="text-muted uppercase tracking-[0.08em]">Status</dt>
+                                                <dd class="text-chalk inline-flex items-center gap-1.5">
+                                                    <span class="status-dot w-1.5 h-1.5 rounded-full bg-chalk"
+                                                        aria-hidden="true"></span>
+                                                    <span>Open for roles</span>
+                                                </dd>
+                                            </div>
+                                        </dl>
+                                    </div>
+
+                                    <!-- Back actions -->
+                                    <div
+                                        class="pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2.5">
+                                        <button type="button" id="flipBackBtn"
+                                            class="h-9 px-3.5 border border-[var(--border-default)] hover:border-chalk text-secondary hover:text-chalk font-mono text-[11px] uppercase tracking-[0.1em] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                                            <span>Flip Back</span>
+                                        </button>
+                                        <button type="button" id="flipAskBtn"
+                                            class="h-9 px-4 border border-chalk bg-chalk text-void hover:bg-void hover:text-chalk font-mono text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                                            <span>Ask Me ?</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Index / Quick Facts Strip -->
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full hero-enter hero-enter-d4">
+                <div
+                    class="grid grid-cols-2 md:grid-cols-4 gap-px bg-[var(--border-subtle)] border border-[var(--border-subtle)]">
+                    <div class="bg-surface/95 px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2">
+                        <span class="font-display text-xl sm:text-[26px] font-bold text-chalk tabular-nums">11</span>
+                        <span class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.1em] text-muted sm:text-right">Shipped
+                            Builds</span>
+                    </div>
+                    <div class="bg-surface/95 px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2">
+                        <span class="font-display text-xl sm:text-[26px] font-bold text-chalk tabular-nums">05</span>
+                        <span
+                            class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.1em] text-muted sm:text-right">Milestones</span>
+                    </div>
+                    <div class="bg-surface/95 px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2">
+                        <span class="font-display text-xl sm:text-[26px] font-bold text-chalk tabular-nums">04</span>
+                        <span class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.1em] text-muted sm:text-right">Core
+                            Tracks</span>
+                    </div>
+                    <div class="bg-surface/95 px-4 sm:px-5 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-2">
+                        <span class="font-display text-xl sm:text-[26px] font-bold text-chalk tabular-nums">2026</span>
+                        <span class="font-mono text-[10.5px] sm:text-[11px] uppercase tracking-[0.08em] sm:tracking-[0.1em] text-muted sm:text-right">SRM AP ·
+                            Final Yr</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. SEAMLESS INFINITE MARQUEE ==================== -->
+        <div class="marquee-container marquee-mask relative w-full border-y border-[var(--border-default)] bg-void py-4 sm:py-5 overflow-hidden select-none"
+            aria-label="Core disciplines: Product Management, Agentic AI Engineer, Full Stack Developer, Data Analyst">
+            <div id="marqueeTrack"
+                class="marquee-track font-mono text-xs sm:text-[13px] uppercase tracking-[0.2em] text-chalk">
+                <!-- Repeated seamlessly by js/main.js -->
+            </div>
+        </div>
+
+        <!-- ==================== 4. MY WORK SECTION (HORIZONTAL GALLERY) ==================== -->
+        <section id="work" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header & Slider Controls -->
+            <div data-reveal
+                class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 pb-6 border-b border-dashed border-[var(--border-default)]">
+                <div class="space-y-2">
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-chalk uppercase">
+                        MY WORK
+                    </h2>
+                    <p class="text-sm sm:text-[15px] text-secondary max-w-[52ch]">
+                        AI workflows, computer vision systems, and full-stack builds. Select any card to inspect details
+                        or ask questions.
+                    </p>
+                </div>
+
+                <!-- Left / Right Controls -->
+                <div class="flex items-center gap-2.5 self-start sm:self-end">
+                    <button id="sliderPrevBtn" type="button" onclick="scrollProjects(-1)"
+                        class="btn-icon w-11 h-11 flex items-center justify-center cursor-pointer"
+                        aria-label="Previous projects">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <button id="sliderNextBtn" type="button" onclick="scrollProjects(1)"
+                        class="btn-icon w-11 h-11 flex items-center justify-center cursor-pointer"
+                        aria-label="Next projects">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills (horizontal scroll on narrow phones) -->
+            <div id="filterBar" role="group" aria-label="Filter projects by category"
+                class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
+                <!-- Populated by js/projects.js -->
+            </div>
+
+            <!-- Horizontal Scroll Track -->
+            <div id="projectsTrack" tabindex="0" aria-label="Projects carousel"
+                class="flex gap-5 overflow-x-auto overscroll-x-contain snap-x snap-proximity no-scrollbar pb-6 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 outline-none focus-visible:outline-1">
+                <!-- Cards injected by js/projects.js -->
+            </div>
+
+            <!-- Progress Rail & Dynamic Readout -->
+            <div
+                class="mt-2 pt-4 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4 flex-1 max-w-md">
+                    <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-muted shrink-0">TRACK</span>
+                    <div class="relative flex-1 h-[2px] bg-[var(--border-subtle)] overflow-hidden" aria-hidden="true">
+                        <div id="trackProgressBar"
+                            class="absolute inset-y-0 left-0 bg-chalk will-change-transform"
+                            style="width: 20%;"></div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-5">
+                    <span class="font-mono text-[11px] text-muted hidden md:inline">// drag, scroll, or click a
+                        card</span>
+                    <span id="projectCountLabel"
+                        class="font-mono text-[11px] uppercase tracking-[0.12em] text-secondary tabular-nums">
+                        Showing 11 of 11 builds
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. JOURNEY — HOW I GOT HERE ==================== -->
+        <section id="journey" class="py-20 sm:py-28 border-t border-[var(--border-subtle)] bg-surface/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div data-reveal
+                    class="mb-12 sm:mb-14 pb-6 border-b border-dashed border-[var(--border-default)] space-y-2">
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-chalk uppercase">
+                        Journey <span class="text-muted font-medium">&mdash;</span> How I got here
+                    </h2>
+                    <p class="text-sm sm:text-[15px] text-secondary max-w-[58ch]">
+                        From starting out at SRM University-AP to hardware bootcamps, offline hackathons, agentic AI
+                        builds, and research.
+                    </p>
+                </div>
+
+                <!-- Scroll-Driven Year-by-Year Vertical Timeline (2023 → 2026) -->
+                <div id="journeyTimeline" class="relative">
+                    <!-- Continuous Background Track + Scroll-Driven Progress Line -->
+                    <div id="journeyTrack"
+                        class="journey-track-bg pointer-events-none absolute top-[15px] bottom-3 left-[7px] md:left-[92px] lg:left-[102px] w-[1.5px] -translate-x-1/2 overflow-hidden"
+                        aria-hidden="true">
+                        <div id="journeyProgressLine" class="journey-progress-line w-full h-full"></div>
+                    </div>
+
+                    <ol class="relative space-y-10 sm:space-y-12">
+
+                        <!-- ========== 2023 ========== -->
+                        <li class="journey-year-row relative pl-8 md:pl-[124px] lg:pl-[136px]">
+                            <span data-journey-diamond
+                                class="journey-diamond left-[7px] md:left-[92px] lg:left-[102px] top-[10px] md:top-[11px]"
+                                aria-hidden="true"></span>
+
+                            <!-- Left Year Label (compact & refined) -->
+                            <div
+                                class="md:absolute md:left-0 md:top-0.5 md:w-[70px] lg:w-[76px] md:text-right mb-2.5 md:mb-0">
+                                <span
+                                    class="font-display text-xl sm:text-2xl font-bold leading-none tracking-[-0.03em] text-chalk tabular-nums">
+                                    2023
+                                </span>
+                            </div>
+
+                            <!-- 2023 Content -->
+                            <div class="editorial-card p-5 sm:p-6">
+                                <h3
+                                    class="font-display text-base sm:text-lg font-bold text-chalk tracking-[-0.015em] mb-1.5">
+                                    Settling In &amp; Starting Foundations
+                                </h3>
+                                <p class="text-sm text-secondary leading-[1.68] max-w-[66ch]">
+                                    Joined <span class="text-chalk font-semibold">SRM University-AP</span> (B.Tech).
+                                    Took my first year to adapt to university life, explore fundamentals, and build my
+                                    base in programming and computer science.
+                                </p>
+                            </div>
+                        </li>
+
+                        <!-- ========== 2024 ========== -->
+                        <li class="journey-year-row relative pl-8 md:pl-[124px] lg:pl-[136px]">
+                            <span data-journey-diamond
+                                class="journey-diamond left-[7px] md:left-[92px] lg:left-[102px] top-[10px] md:top-[11px]"
+                                aria-hidden="true"></span>
+
+                            <div
+                                class="md:absolute md:left-0 md:top-0.5 md:w-[70px] lg:w-[76px] md:text-right mb-2.5 md:mb-0">
+                                <span
+                                    class="font-display text-xl sm:text-2xl font-bold leading-none tracking-[-0.03em] text-chalk tabular-nums">
+                                    2024
+                                </span>
+                            </div>
+
+                            <!-- 2024 Content -->
+                            <div class="editorial-card p-5 sm:p-6 space-y-4">
+                                <h3 class="font-display text-base sm:text-lg font-bold text-chalk tracking-[-0.015em]">
+                                    First Real Builds
+                                </h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="p-3.5 border border-[var(--border-subtle)] bg-void/70 space-y-1">
+                                        <p class="font-display font-semibold text-sm text-chalk">
+                                            Timetable Management System
+                                        </p>
+                                        <p class="text-xs sm:text-[13px] text-secondary leading-[1.55]">
+                                            Built as a DBMS coursework project covering structured relational design
+                                            and scheduling workflows.
+                                        </p>
+                                    </div>
+                                    <div class="p-3.5 border border-[var(--border-subtle)] bg-void/70 space-y-1">
+                                        <p class="font-display font-semibold text-sm text-chalk">
+                                            AstroShield
+                                        </p>
+                                        <p class="text-xs sm:text-[13px] text-secondary leading-[1.55]">
+                                            Built for the <span class="text-chalk">HackVyuha</span> hackathon.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- ========== 2025 ========== -->
+                        <li class="journey-year-row relative pl-8 md:pl-[124px] lg:pl-[136px]">
+                            <span data-journey-diamond
+                                class="journey-diamond left-[7px] md:left-[92px] lg:left-[102px] top-[10px] md:top-[11px]"
+                                aria-hidden="true"></span>
+
+                            <div
+                                class="md:absolute md:left-0 md:top-0.5 md:w-[70px] lg:w-[76px] md:text-right mb-2.5 md:mb-0">
+                                <span
+                                    class="font-display text-xl sm:text-2xl font-bold leading-none tracking-[-0.03em] text-chalk tabular-nums">
+                                    2025
+                                </span>
+                            </div>
+
+                            <!-- 2025 Content -->
+                            <div class="editorial-card p-5 sm:p-6 space-y-4">
+                                <h3 class="font-display text-base sm:text-lg font-bold text-chalk tracking-[-0.015em]">
+                                    Pitches, Hardware &amp; Offline Hackathons
+                                </h3>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                                    <!-- EBC 3.0 -->
+                                    <div
+                                        class="p-4 border border-[var(--border-subtle)] bg-void/60 flex flex-col justify-between gap-3.5">
+                                        <div class="space-y-1.5">
+                                            <span
+                                                class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-chalk px-2 py-0.5 border border-chalk/50 bg-surface inline-block">
+                                                &#8377;50,000 Prize
+                                            </span>
+                                            <h4 class="font-display font-semibold text-sm text-chalk leading-snug">
+                                                EBC 3.0 &mdash; Prize Winner
+                                            </h4>
+                                            <p class="text-[13px] text-secondary leading-[1.55]">
+                                                Pitched a problem statement and won a &#8377;50,000 prize.
+                                            </p>
+                                        </div>
+                                        <a href="https://lnkd.in/p/dunnrr-E" target="_blank" rel="noopener noreferrer"
+                                            class="journey-li-card group px-3 py-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                            <span class="inline-flex items-center gap-2 min-w-0">
+                                                <svg class="w-3.5 h-3.5 shrink-0 text-secondary group-hover:text-chalk transition-colors"
+                                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path
+                                                        d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                                                </svg>
+                                                <span class="font-mono text-[11px] text-chalk truncate">EBC 3.0 Pitch
+                                                    &amp; Win</span>
+                                            </span>
+                                            <span
+                                                class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted group-hover:text-chalk whitespace-nowrap shrink-0 transition-colors">View
+                                                Post &#8599;</span>
+                                        </a>
+                                    </div>
+
+                                    <!-- Build Club Bootcamp -->
+                                    <div
+                                        class="p-4 border border-[var(--border-subtle)] bg-void/60 flex flex-col justify-between gap-3.5">
+                                        <div class="space-y-1.5">
+                                            <span
+                                                class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-secondary px-2 py-0.5 border border-[var(--border-default)] bg-surface inline-block">
+                                                Hardware / IoT
+                                            </span>
+                                            <h4 class="font-display font-semibold text-sm text-chalk leading-snug">
+                                                Build Club Bootcamp
+                                            </h4>
+                                            <p class="text-[13px] text-secondary leading-[1.55]">
+                                                Built an IoT water flow meter, IoT energy meter, rolling display, and
+                                                DC-to-DC boost converter.
+                                            </p>
+                                        </div>
+                                        <a href="https://lnkd.in/p/dyWwADV7" target="_blank" rel="noopener noreferrer"
+                                            class="journey-li-card group px-3 py-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                            <span class="inline-flex items-center gap-2 min-w-0">
+                                                <svg class="w-3.5 h-3.5 shrink-0 text-secondary group-hover:text-chalk transition-colors"
+                                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path
+                                                        d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                                                </svg>
+                                                <span class="font-mono text-[11px] text-chalk truncate">Build Club
+                                                    Bootcamp</span>
+                                            </span>
+                                            <span
+                                                class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted group-hover:text-chalk whitespace-nowrap shrink-0 transition-colors">View
+                                                Post &#8599;</span>
+                                        </a>
+                                    </div>
+
+                                    <!-- Hack MSC 2.0 -->
+                                    <div
+                                        class="p-4 border border-[var(--border-subtle)] bg-void/60 flex flex-col justify-between gap-3.5">
+                                        <div class="space-y-1.5">
+                                            <span
+                                                class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-secondary px-2 py-0.5 border border-[var(--border-default)] bg-surface inline-block">
+                                                Offline Hackathon
+                                            </span>
+                                            <h4 class="font-display font-semibold text-sm text-chalk leading-snug">
+                                                Hack MSC 2.0
+                                            </h4>
+                                            <p class="text-[13px] text-secondary leading-[1.55]">
+                                                Participated in the Hack MSC 2.0 offline hackathon.
+                                            </p>
+                                        </div>
+                                        <a href="https://lnkd.in/p/dk5N6uuU" target="_blank" rel="noopener noreferrer"
+                                            class="journey-li-card group px-3 py-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                            <span class="inline-flex items-center gap-2 min-w-0">
+                                                <svg class="w-3.5 h-3.5 shrink-0 text-secondary group-hover:text-chalk transition-colors"
+                                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path
+                                                        d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                                                </svg>
+                                                <span class="font-mono text-[11px] text-chalk truncate">Hack MSC
+                                                    2.0</span>
+                                            </span>
+                                            <span
+                                                class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted group-hover:text-chalk whitespace-nowrap shrink-0 transition-colors">View
+                                                Post &#8599;</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- ========== 2026 ========== -->
+                        <li class="journey-year-row relative pl-8 md:pl-[124px] lg:pl-[136px]">
+                            <span data-journey-diamond
+                                class="journey-diamond left-[7px] md:left-[92px] lg:left-[102px] top-[10px] md:top-[11px]"
+                                aria-hidden="true"></span>
+
+                            <div
+                                class="md:absolute md:left-0 md:top-0.5 md:w-[70px] lg:w-[76px] md:text-right mb-2.5 md:mb-0">
+                                <span
+                                    class="font-display text-xl sm:text-2xl font-bold leading-none tracking-[-0.03em] text-chalk tabular-nums">
+                                    2026
+                                </span>
+                            </div>
+
+                            <!-- 2026 Content: Research/Certs full-width + crisp 2-column sub-grid -->
+                            <div class="editorial-card p-5 sm:p-6 space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h3
+                                        class="font-display text-base sm:text-lg font-bold text-chalk tracking-[-0.015em]">
+                                        Internships, AI Agents, Hackathons &amp; Research
+                                    </h3>
+                                    <span
+                                        class="px-2 py-0.5 border border-chalk/50 bg-void font-mono text-[10.5px] uppercase tracking-[0.1em] text-chalk tabular-nums">
+                                        Current Year
+                                    </span>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                                    <!-- Research & Certifications (full width for symmetrical 4x2 grid below) -->
+                                    <div
+                                        class="md:col-span-2 p-4 border border-[var(--border-subtle)] bg-void/60 space-y-2">
+                                        <span
+                                            class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted block">
+                                            Research &amp; Certifications
+                                        </span>
+                                        <p class="text-[13px] text-secondary leading-[1.62]">
+                                            Authored B.Tech thesis on a <span class="text-chalk font-medium">Hybrid
+                                                ML-PSO framework</span> for adaptive cluster head selection in FANETs.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1.5 pt-0.5">
+                                            <span
+                                                class="px-2.5 py-1 border border-[var(--border-default)] bg-surface font-mono text-[11px] text-chalk">JNCIA-Junos</span>
+                                            <span
+                                                class="px-2.5 py-1 border border-[var(--border-default)] bg-surface font-mono text-[11px] text-chalk">MongoDB
+                                                University Node.js Path</span>
+                                            <span
+                                                class="px-2.5 py-1 border border-[var(--border-default)] bg-surface font-mono text-[11px] text-chalk">Google
+                                                Cloud Gen AI Academy APAC</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- 1. Infosys Internship -->
+                                    <div
+                                        class="p-4 border border-[var(--border-subtle)] bg-void/60 flex flex-col justify-between gap-2">
+                                        <div class="space-y-1.5">
+                                            <span
+                                                class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-chalk px-2 py-0.5 border border-chalk/50 bg-surface inline-block">
+                                                Internship
+                                            </span>
+                                            <h4 class="font-display font-semibold text-sm text-chalk">
+                                                Infosys Internship
+                                            </h4>
+                                            <p class="text-[13px] text-secondary leading-[1.55]">
+                                                Completed my internship at <span class="text-chalk">Infosys</span>.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- 2. Pitch Mirror -->
+                                    <div
+                                        class="p-4 border border-[var(--border-subtle)] bg-void/60 flex flex-col justify-between gap-3">
+                                        <div class="space-y-1">
+                                            <span
+                                                class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted block">
+                                                Build with AI Challenge
+                                            </span>
+                                            <h4 class="font-display font-semibold text-sm text-chalk">
+                                                Pitch Mirror
+                                            </h4>
+                                            <p class="text-[13px] text-secondary leading-[1.55]">
+                                                Built Pitch Mirror for the Build with AI Challenge.
+                                            </p>
+                                        </div>
+                                        <a href="https://lnkd.in/p/duUfpVyR" target="_blank" rel="noopener noreferrer"
+                                            class="journey-li-card group px-3 py-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                            <span class="inline-flex items-center gap-2 min-w-0">
+                                                <svg class="w-3.5 h-3.5 shrink-0 text-secondary group-hover:text-chalk transition-colors"
+                                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path
+                                                        d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                                                </svg>
+                                                <span class="font-mono text-[11px] text-chalk truncate">Pitch
+                                                    Mirror</span>
+                                            </span>
+                                            <span
+                                                class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted group-hover:text-chalk whitespace-nowrap shrink-0 transition-colors">View
+                                                Post &#8599;</span>
+                                        </a>
+                                    </div>
+
+                                    <!-- 3. InsparX -->
+                                    <div
+                                        class="p-4 border border-[var(--border-subtle)] bg-void/60 flex flex-col justify-between gap-3">
+                                        <div class="space-y-1">
+                                            <span
+                                                class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted block">
+                                                Product Launch
+                                            </span>
+                                            <h4 class="font-display font-semibold text-sm text-chalk">
+                                                InsparX
+                                            </h4>
+                                            <p class="text-[13px] text-secondary leading-[1.55]">
+                                                Built and shipped InsparX.
+                                            </p>
+                                        </div>
+                                        <a href="https://lnkd.in/p/dhE8hqbn" target="_blank" rel="noopener noreferrer"
+                                            class="journey-li-card group px-3 py-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                            <span class="inline-flex items-center gap-2 min-w-0">
+                                                <svg class="w-3.5 h-3.5 shrink-0 text-secondary group-hover:text-chalk transition-colors"
+                                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path
+                                                        d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                                                </svg>
+                                                <span class="font-mono text-[11px] text-chalk truncate">InsparX</span>
+                                            </span>
+                                            <span
+                                                class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted group-hover:text-chalk whitespace-nowrap shrink-0 transition-colors">View
+                                                Post &#8599;</span>
+                                        </a>
+                                    </div>
+
+                                    <!-- 4. Hacker House Goa -->
+                                    <div
+                                        class="p-4 border border-[var(--border-subtle)] bg-void/60 flex flex-col justify-between gap-3">
+                                        <div class="space-y-1">
+                                            <span
+                                                class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted block">
+                                                HHGoa&rsquo;26
+                                            </span>
+                                            <h4 class="font-display font-semibold text-sm text-chalk">
+                                                Hacker House Goa
+                                            </h4>
+                                            <p class="text-[13px] text-secondary leading-[1.55]">
+                                                Built a <span class="text-chalk">TigerGraph Agentic Fraud Investigation
+                                                    Agent</span> for the challenge.
+                                            </p>
+                                        </div>
+                                        <a href="https://lnkd.in/p/g7BRn8nW" target="_blank" rel="noopener noreferrer"
+                                            class="journey-li-card group px-3 py-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                            <span class="inline-flex items-center gap-2 min-w-0">
+                                                <svg class="w-3.5 h-3.5 shrink-0 text-secondary group-hover:text-chalk transition-colors"
+                                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path
+                                                        d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                                                </svg>
+                                                <span class="font-mono text-[11px] text-chalk truncate">Hacker House
+                                                    Goa</span>
+                                            </span>
+                                            <span
+                                                class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted group-hover:text-chalk whitespace-nowrap shrink-0 transition-colors">View
+                                                Post &#8599;</span>
+                                        </a>
+                                    </div>
+
+                                    <!-- 5. Rift '26 Hackathon -->
+                                    <div
+                                        class="p-4 border border-[var(--border-subtle)] bg-void/60 flex flex-col justify-between gap-3">
+                                        <div class="space-y-1">
+                                            <span
+                                                class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted block">
+                                                Hackathon &middot; Fixwala
+                                            </span>
+                                            <h4 class="font-display font-semibold text-sm text-chalk">
+                                                Rift &rsquo;26 Hackathon
+                                            </h4>
+                                            <p class="text-[13px] text-secondary leading-[1.55]">
+                                                Participated in Rift &rsquo;26 hosted by Fixwala.
+                                            </p>
+                                        </div>
+                                        <a href="https://lnkd.in/p/deETicpa" target="_blank" rel="noopener noreferrer"
+                                            class="journey-li-card group px-3 py-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                            <span class="inline-flex items-center gap-2 min-w-0">
+                                                <svg class="w-3.5 h-3.5 shrink-0 text-secondary group-hover:text-chalk transition-colors"
+                                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path
+                                                        d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                                                </svg>
+                                                <span class="font-mono text-[11px] text-chalk truncate">Rift &rsquo;26
+                                                    Hackathon</span>
+                                            </span>
+                                            <span
+                                                class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted group-hover:text-chalk whitespace-nowrap shrink-0 transition-colors">View
+                                                Post &#8599;</span>
+                                        </a>
+                                    </div>
+
+                                    <!-- 6. AWS Cloud Club Hackathon -->
+                                    <div
+                                        class="p-4 border border-[var(--border-subtle)] bg-void/60 flex flex-col justify-between gap-3">
+                                        <div class="space-y-1">
+                                            <span
+                                                class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted block">
+                                                Cloud Hackathon
+                                            </span>
+                                            <h4 class="font-display font-semibold text-sm text-chalk">
+                                                AWS Cloud Club Hackathon
+                                            </h4>
+                                            <p class="text-[13px] text-secondary leading-[1.55]">
+                                                Participated in the AWS Cloud Club hackathon.
+                                            </p>
+                                        </div>
+                                        <a href="https://lnkd.in/p/dA36YDUA" target="_blank" rel="noopener noreferrer"
+                                            class="journey-li-card group px-3 py-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                            <span class="inline-flex items-center gap-2 min-w-0">
+                                                <svg class="w-3.5 h-3.5 shrink-0 text-secondary group-hover:text-chalk transition-colors"
+                                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path
+                                                        d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                                                </svg>
+                                                <span class="font-mono text-[11px] text-chalk truncate">AWS Cloud Club
+                                                    Hackathon</span>
+                                            </span>
+                                            <span
+                                                class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted group-hover:text-chalk whitespace-nowrap shrink-0 transition-colors">View
+                                                Post &#8599;</span>
+                                        </a>
+                                    </div>
+
+                                    <!-- 7. Entrepreneurship / Idea Bootcamp -->
+                                    <div
+                                        class="p-4 border border-[var(--border-subtle)] bg-void/60 flex flex-col justify-between gap-3">
+                                        <div class="space-y-1">
+                                            <span
+                                                class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted block">
+                                                Entrepreneurship
+                                            </span>
+                                            <h4 class="font-display font-semibold text-sm text-chalk">
+                                                Idea Bootcamp
+                                            </h4>
+                                            <p class="text-[13px] text-secondary leading-[1.55]">
+                                                Attended the bootcamp, refined and narrowed a startup idea, and pitched
+                                                it.
+                                            </p>
+                                        </div>
+                                        <a href="https://lnkd.in/p/dXJ_GzBC" target="_blank" rel="noopener noreferrer"
+                                            class="journey-li-card group px-3 py-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                            <span class="inline-flex items-center gap-2 min-w-0">
+                                                <svg class="w-3.5 h-3.5 shrink-0 text-secondary group-hover:text-chalk transition-colors"
+                                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path
+                                                        d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                                                </svg>
+                                                <span class="font-mono text-[11px] text-chalk truncate">Idea
+                                                    Bootcamp</span>
+                                            </span>
+                                            <span
+                                                class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted group-hover:text-chalk whitespace-nowrap shrink-0 transition-colors">View
+                                                Post &#8599;</span>
+                                        </a>
+                                    </div>
+
+                                    <!-- 8. Cube Clash (Volunteer) -->
+                                    <div
+                                        class="p-4 border border-[var(--border-subtle)] bg-void/60 flex flex-col justify-between gap-3">
+                                        <div class="space-y-1">
+                                            <span
+                                                class="font-mono text-[10.5px] uppercase tracking-[0.1em] text-muted block">
+                                                Volunteer
+                                            </span>
+                                            <h4 class="font-display font-semibold text-sm text-chalk">
+                                                Cube Clash
+                                            </h4>
+                                            <p class="text-[13px] text-secondary leading-[1.55]">
+                                                Volunteered for Cube Clash.
+                                            </p>
+                                        </div>
+                                        <a href="https://lnkd.in/p/d7gpfmCz" target="_blank" rel="noopener noreferrer"
+                                            class="journey-li-card group px-3 py-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                                            <span class="inline-flex items-center gap-2 min-w-0">
+                                                <svg class="w-3.5 h-3.5 shrink-0 text-secondary group-hover:text-chalk transition-colors"
+                                                    viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                                    <path
+                                                        d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                                                </svg>
+                                                <span class="font-mono text-[11px] text-chalk truncate">Cube Clash
+                                                    Volunteering</span>
+                                            </span>
+                                            <span
+                                                class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted group-hover:text-chalk whitespace-nowrap shrink-0 transition-colors">View
+                                                Post &#8599;</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. ABOUT SECTION ==================== -->
+        <section id="about" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-reveal class="mb-10 pb-6 border-b border-dashed border-[var(--border-default)]">
+                <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-chalk uppercase">
+                    ABOUT
+                </h2>
+            </div>
+
+            <div data-reveal class="relative border border-[var(--border-strong)] bg-surface p-6 sm:p-10 lg:p-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    <!-- Left: Portrait Image -->
+                    <figure class="lg:col-span-5 w-full max-w-[360px] mx-auto lg:max-w-none lg:mx-0">
+                        <div class="relative border border-[var(--border-default)] bg-void p-2 sm:p-2.5">
+                            <!-- Corner registration crosshairs -->
+                            <span
+                                class="pointer-events-none absolute -top-[1px] -left-[1px] w-3 h-3 border-t border-l border-chalk/70"
+                                aria-hidden="true"></span>
+                            <span
+                                class="pointer-events-none absolute -top-[1px] -right-[1px] w-3 h-3 border-t border-r border-chalk/70"
+                                aria-hidden="true"></span>
+                            <span
+                                class="pointer-events-none absolute -bottom-[1px] -left-[1px] w-3 h-3 border-b border-l border-chalk/70"
+                                aria-hidden="true"></span>
+                            <span
+                                class="pointer-events-none absolute -bottom-[1px] -right-[1px] w-3 h-3 border-b border-r border-chalk/70"
+                                aria-hidden="true"></span>
+
+                            <div class="overflow-hidden aspect-square bg-elevated">
+                                <img src="Portfolio-image.png" alt="Portrait of Karthik Patnam" loading="lazy"
+                                    decoding="async" class="w-full h-full object-cover object-top" />
+                            </div>
+                        </div>
+                    </figure>
+
+                    <!-- Right: Bio, Personal Touch & Quick Snapshot -->
+                    <div class="lg:col-span-7 min-w-0 space-y-6 sm:space-y-7">
+                        <div class="space-y-4">
+                            <h3
+                                class="font-display text-2xl sm:text-3xl font-bold text-chalk uppercase tracking-[-0.02em]">
+                                Karthik Patnam
+
+                            </h3>
+                            <p class="text-secondary text-base sm:text-[17px] leading-[1.72] max-w-[58ch]">
+                                Final-year B.Tech student at
+                                <span
+                                    class="text-chalk font-semibold underline decoration-dashed decoration-chalk/60 underline-offset-4">SRM
+                                    University-AP</span>
+                                exploring the intersection of product management, agentic AI, and full-stack
+                                software&mdash;driven by building practical tools that solve real-world problems.
+                            </p>
+                        </div>
+
+                        <!-- Personal Touch -->
+                        <div class="pt-5 border-t border-dashed border-[var(--border-default)] space-y-2">
+                            <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                                HOW I LEARN &amp; DESIGN
+                            </div>
+                            <p class="text-sm sm:text-[15.5px] text-secondary leading-[1.68] max-w-[58ch]">
+                                I break complex systems into structured, analogy-driven roadmaps&mdash;and spend my
+                                off-hours exploring clean UI/UX patterns and stylized digital illustration.
+                            </p>
+                        </div>
+
+                        <!-- Quick Snapshot / Currently -->
+                        <div class="border border-dashed border-[var(--border-default)] bg-void p-5 sm:p-6 space-y-5">
+                            <div class="space-y-2.5">
+                                <div
+                                    class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted flex items-center gap-2">
+                                    <span class="status-dot w-1.5 h-1.5 bg-chalk rounded-full shrink-0"
+                                        aria-hidden="true"></span>
+                                    <span>QUICK SNAPSHOT</span>
+                                </div>
+                                <p class="text-sm sm:text-[15px] text-chalk leading-[1.6]">
+                                    Open to <span class="font-semibold">Software, AI/ML, Product, and Analytics</span>
+                                    roles.
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t border-[var(--border-subtle)] space-y-3">
+                                <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                                    CORE TECH STACK
+                                </div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <span
+                                        class="px-2.5 py-1 border border-[var(--border-default)] bg-surface font-mono text-xs text-chalk">Python</span>
+                                    <span
+                                        class="px-2.5 py-1 border border-[var(--border-default)] bg-surface font-mono text-xs text-chalk">XGBoost</span>
+                                    <span
+                                        class="px-2.5 py-1 border border-[var(--border-default)] bg-surface font-mono text-xs text-chalk">Next.js</span>
+                                    <span
+                                        class="px-2.5 py-1 border border-[var(--border-default)] bg-surface font-mono text-xs text-chalk">Node.js</span>
+                                    <span
+                                        class="px-2.5 py-1 border border-[var(--border-default)] bg-surface font-mono text-xs text-chalk">MongoDB</span>
+                                    <span
+                                        class="px-2.5 py-1 border border-[var(--border-default)] bg-surface font-mono text-xs text-chalk">NS-3</span>
+                                    <span
+                                        class="px-2.5 py-1 border border-[var(--border-default)] bg-surface font-mono text-xs text-chalk">Git</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. WHY ME SECTION ==================== -->
+        <section id="why-me" class="py-20 sm:py-28 border-t border-[var(--border-subtle)] bg-surface/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div data-reveal class="mb-12 pb-6 border-b border-dashed border-[var(--border-default)] space-y-2">
+                    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.025em] text-chalk uppercase">
+                        WHY ME?
+                    </h2>
+                    <p class="text-sm sm:text-[15px] text-secondary max-w-[54ch]">
+                        Three concrete reasons I bring leverage to a team&mdash;and one direct line to start a
+                        conversation.
+                    </p>
+                </div>
+
+                <div data-reveal class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+                    <!-- Card 1 -->
+                    <article class="editorial-card p-6 sm:p-8 flex flex-col justify-between gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted tabular-nums">
+                                    01 // PRODUCT
+                                </span>
+                                <span
+                                    class="w-9 h-9 border border-[var(--border-default)] bg-void flex items-center justify-center text-chalk shrink-0">
+                                    <i data-lucide="layers" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <h3
+                                class="font-display text-xl sm:text-2xl font-bold text-chalk leading-snug tracking-[-0.015em]">
+                                I think in products, not just code
+                            </h3>
+                            <p class="text-sm sm:text-[15px] text-secondary leading-[1.68]">
+                                Bridging user problems, UX, and engineering&mdash;grounded in structured product design
+                                and case work like Cranezo and the McKinsey.org Forward program.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="editorial-card p-6 sm:p-8 flex flex-col justify-between gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted tabular-nums">
+                                    02 // EXECUTION
+                                </span>
+                                <span
+                                    class="w-9 h-9 border border-[var(--border-default)] bg-void flex items-center justify-center text-chalk shrink-0">
+                                    <i data-lucide="zap" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <h3
+                                class="font-display text-xl sm:text-2xl font-bold text-chalk leading-snug tracking-[-0.015em]">
+                                I ship across the stack fast
+                            </h3>
+                            <p class="text-sm sm:text-[15px] text-secondary leading-[1.68]">
+                                Moving smoothly from agentic AI workflows and ML research to full-stack web apps and
+                                core networking fundamentals without losing momentum between layers.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="editorial-card p-6 sm:p-8 flex flex-col justify-between gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted tabular-nums">
+                                    03 // PROOF
+                                </span>
+                                <span
+                                    class="w-9 h-9 border border-[var(--border-default)] bg-void flex items-center justify-center text-chalk shrink-0">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                            <h3
+                                class="font-display text-xl sm:text-2xl font-bold text-chalk leading-snug tracking-[-0.015em]">
+                                Tested under pressure
+                            </h3>
+                            <p class="text-sm sm:text-[15px] text-secondary leading-[1.68]">
+                                Proven across national hackathons, industry certifications like JNCIA-Junos, and
+                                competitive technical hiring rounds with real deadlines on the clock.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: Let's talk CTA -->
+                    <article
+                        class="border border-dashed border-chalk/65 bg-void p-6 sm:p-8 flex flex-col justify-between gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-end gap-3">
+                                <span class="font-hand text-[22px] leading-none text-chalk/80">your move</span>
+                            </div>
+                            <h3
+                                class="font-display text-xl sm:text-2xl font-bold text-chalk leading-snug tracking-[-0.015em]">
+                                Let&rsquo;s talk
+                            </h3>
+                            <p class="text-sm sm:text-[15px] text-secondary leading-[1.68]">
+                                Curious how I&rsquo;d fit your team or want to dig into any build? Ask away directly.
+                            </p>
+                        </div>
+                        <div class="pt-1">
+                            <button type="button" onclick="openAskModal()"
+                                class="ask-me-btn h-11 px-6 font-mono text-xs font-semibold uppercase tracking-[0.12em] inline-flex items-center gap-2.5 cursor-pointer">
+                                <span>Ask Me ?</span>
+                                <i data-lucide="corner-down-left" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="border-t border-[var(--border-default)] bg-void pt-14 sm:pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Pre-footer invitation strip -->
+            <div data-reveal
+                class="mb-14 sm:mb-20 pb-10 border-b border-dashed border-[var(--border-default)] flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="space-y-2 max-w-xl">
+
+                    <p class="font-display text-2xl sm:text-3xl font-bold text-chalk leading-snug tracking-[-0.02em]">
+                        Have an ambiguous problem?<br class="hidden sm:inline"> Let&rsquo;s turn it into something
+                        shipped.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" onclick="openAskModal()"
+                        class="ask-me-btn h-11 px-6 font-mono text-xs font-semibold uppercase tracking-[0.12em] inline-flex items-center gap-2.5 cursor-pointer">
+                        <span>Ask Me ?</span>
+                        <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" id="copyEmailBtn" onclick="copyEmail()"
+                        class="btn-ghost h-11 px-5 font-mono text-xs uppercase tracking-[0.12em] inline-flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span id="copyEmailLabel">Copy Email</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statement Wordmark -->
+            <div data-reveal class="text-center mb-10 sm:mb-12 pb-2">
+                <div class="relative inline-block max-w-full">
+                    <h2
+                        class="font-display font-bold tracking-[-0.04em] text-chalk leading-[0.95] text-[clamp(1.65rem,9.2vw,8.25rem)] whitespace-nowrap select-none uppercase">
+                        KARTHIK PATNAM
+                    </h2>
+                    <svg class="footer-underline w-full h-3 sm:h-4 mt-2 overflow-visible" viewBox="0 0 600 16"
+                        fill="none" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M4 11C120 3 240 15 360 7C460 1 540 12 596 5" stroke="#f4f4f0" stroke-width="2.4"
+                            stroke-linecap="round" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div
+                class="flex flex-wrap items-center justify-center gap-3 mb-14 font-mono text-xs uppercase tracking-[0.12em]">
+                <a href="https://www.linkedin.com/in/karthik-patnam/" target="_blank" rel="noopener noreferrer"
+                    class="group h-11 px-5 border border-[var(--border-default)] hover:border-chalk hover:bg-chalk text-chalk hover:text-void transition-colors inline-flex items-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+                    </svg>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/karthikpatnam" target="_blank" rel="noopener noreferrer"
+                    class="group h-11 px-5 border border-[var(--border-default)] hover:border-chalk hover:bg-chalk text-chalk hover:text-void transition-colors inline-flex items-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12 2A10 10 0 0 0 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21C9.5 20.77 9.5 20.14 9.5 19.31C6.73 19.91 6.14 17.97 6.14 17.97C5.68 16.81 5.03 16.5 5.03 16.5C4.12 15.88 5.1 15.9 5.1 15.9C6.1 15.97 6.63 16.93 6.63 16.93C7.5 18.45 8.97 18 9.54 17.76C9.63 17.11 9.89 16.67 10.17 16.42C7.95 16.17 5.62 15.31 5.62 11.5C5.62 10.39 6 9.5 6.65 8.79C6.55 8.54 6.2 7.5 6.75 6.15C6.75 6.15 7.59 5.88 9.5 7.17C10.29 6.95 11.15 6.84 12 6.84C12.85 6.84 13.71 6.95 14.5 7.17C16.41 5.88 17.25 6.15 17.25 6.15C17.8 7.5 17.45 8.54 17.35 8.79C18 9.5 18.38 10.39 18.38 11.5C18.38 15.32 16.04 16.16 13.81 16.41C14.17 16.72 14.5 17.33 14.5 18.26C14.5 19.6 14.5 20.68 14.5 21C14.5 21.27 14.66 21.59 15.17 21.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+                    </svg>
+                    <span>GitHub</span>
+                </a>
+                <a href="mailto:karthikpatnam18@gmail.com"
+                    class="group h-11 px-5 border border-[var(--border-default)] hover:border-chalk hover:bg-chalk text-chalk hover:text-void transition-colors inline-flex items-center gap-2">
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                    <span>Email</span>
+                </a>
+            </div>
+
+            <!-- Colophon -->
+            <div
+                class="pt-6 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                <span>&copy; 2026 Karthik Patnam &mdash; All rights reserved.</span>
+                <span>SRM AP &middot; Product &amp; AI</span>
+                <a href="#top"
+                    class="text-secondary hover:text-chalk transition-colors inline-flex items-center gap-1.5">
+                    <span>Back to top</span>
+                    <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PROJECT QUICK-VIEW MODAL ==================== -->
+    <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" aria-hidden="true"
+        class="modal-shell fixed inset-0 z-50 flex items-center justify-center p-4 bg-void/[0.82]">
+        <div
+            class="modal-dialog relative w-full max-w-xl max-h-[calc(100dvh-2rem)] flex flex-col border border-chalk bg-void shadow-[8px_8px_0_var(--ink-primary)] overflow-hidden">
+            <!-- Header -->
+            <div class="shrink-0 flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-[var(--border-default)] bg-surface">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="projectModalNum"
+                        class="font-mono text-xs text-muted uppercase tracking-[0.14em] tabular-nums">PROJ_01</span>
+                    <span id="projectModalFeaturedBadge"
+                        class="hidden px-2 py-0.5 bg-chalk text-void font-mono text-[11px] font-semibold uppercase tracking-[0.1em]">
+                        Featured
+                    </span>
+                </div>
+                <button type="button" onclick="closeProjectModal()"
+                    class="btn-icon w-9 h-9 flex items-center justify-center cursor-pointer shrink-0"
+                    aria-label="Close project details">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-scroll flex-1 min-h-0 overflow-y-auto p-5 sm:p-8 space-y-5 sm:space-y-6">
+                <div class="flex items-start justify-between gap-4">
+                    <h3 id="projectModalTitle"
+                        class="font-display text-2xl sm:text-3xl font-bold text-chalk leading-tight tracking-[-0.02em]">
+                        Project Title
+                    </h3>
+                    <span id="projectModalIconWrap"
+                        class="w-11 h-11 border border-[var(--border-default)] bg-surface flex items-center justify-center text-chalk shrink-0">
+                        <i id="projectModalIcon" data-lucide="box" class="w-5 h-5"></i>
+                    </span>
+                </div>
+
+                <p id="projectModalDesc" class="text-[15.5px] text-secondary leading-[1.7]"></p>
+
+                <div class="space-y-2.5 pt-2 border-t border-dashed border-[var(--border-default)]">
+                    <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Disciplines</div>
+                    <div id="projectModalTags" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Project External Links (populated by js/projects.js) -->
+                <div id="projectModalLinks" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+                <div class="p-4 border border-[var(--border-subtle)] bg-surface flex items-start gap-3">
+                    <span class="font-mono text-xs text-chalk mt-0.5">?</span>
+                    <p id="projectModalPromptHint" class="text-xs sm:text-sm text-secondary leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div
+                class="shrink-0 px-5 sm:px-6 py-3.5 sm:py-4 border-t border-[var(--border-default)] bg-surface flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="stepProjectModal(-1)"
+                        class="btn-icon h-9 px-3 font-mono text-xs uppercase tracking-[0.1em] inline-flex items-center gap-1 cursor-pointer"
+                        aria-label="Previous project">
+                        <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                        <span>Prev</span>
+                    </button>
+                    <button type="button" onclick="stepProjectModal(1)"
+                        class="btn-icon h-9 px-3 font-mono text-xs uppercase tracking-[0.1em] inline-flex items-center gap-1 cursor-pointer"
+                        aria-label="Next project">
+                        <span>Next</span>
+                        <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+                <button type="button" id="askAboutProjectBtn"
+                    class="h-9 px-4 border border-chalk bg-chalk text-void hover:bg-void hover:text-chalk font-mono text-xs font-semibold uppercase tracking-[0.1em] transition-colors inline-flex items-center gap-2 cursor-pointer">
+                    <span>Ask About Build ?</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE "ASK ME ?" MODAL ==================== -->
+    <div id="askModal" role="dialog" aria-modal="true" aria-labelledby="askModalTitle" aria-hidden="true"
+        class="modal-shell fixed inset-0 z-50 flex items-center justify-center p-4 bg-void/[0.82]">
+        <div
+            class="modal-dialog relative w-full max-w-lg max-h-[calc(100dvh-2rem)] flex flex-col border border-chalk bg-void shadow-[8px_8px_0_var(--ink-primary)] overflow-hidden">
+            <!-- Header -->
+            <div class="shrink-0 flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 border-b border-[var(--border-default)] bg-surface">
+                <div class="flex items-center gap-3">
+                    <span
+                        class="w-8 h-8 border border-chalk bg-chalk text-void flex items-center justify-center font-mono font-bold text-sm">?</span>
+                    <div>
+                        <h3 id="askModalTitle"
+                            class="font-mono text-xs uppercase tracking-[0.14em] font-semibold text-chalk">Ask Me ?</h3>
+                        <p class="font-mono text-[11px] text-muted flex items-center gap-1.5">
+                            <span class="status-dot w-1.5 h-1.5 bg-chalk rounded-full inline-block"
+                                aria-hidden="true"></span>
+                            <span>Interactive Q&amp;A // Karthik Patnam</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="resetAskChat()"
+                        class="btn-icon w-9 h-9 flex items-center justify-center cursor-pointer"
+                        title="New conversation" aria-label="Reset conversation">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" onclick="closeAskModal()"
+                        class="btn-icon w-9 h-9 flex items-center justify-center cursor-pointer"
+                        aria-label="Close Ask Me modal">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div id="chatMessages" role="log" aria-live="polite"
+                class="modal-scroll flex-1 min-h-[180px] sm:min-h-[220px] max-h-[50dvh] sm:max-h-80 p-4 sm:p-5 space-y-4 overflow-y-auto text-sm">
+                <div class="flex items-start gap-3">
+                    <span
+                        class="w-6 h-6 border border-chalk text-chalk flex items-center justify-center font-mono text-xs shrink-0 mt-0.5">?</span>
+                    <div
+                        class="border border-[var(--border-default)] bg-surface px-4 py-3 text-secondary leading-relaxed max-w-[88%]">
+                        Hey &mdash; ask me anything about my projects, stack, hackathons, background, or links. You can
+                        also ask follow-ups like &ldquo;does it have a live link?&rdquo; or &ldquo;what else?&rdquo;.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Follow-Up Chips (updated each turn by js/ask.js) -->
+            <div id="askPresetChips" class="shrink-0 px-4 sm:px-5 pb-3 flex flex-wrap gap-1.5 sm:gap-2">
+                <button type="button" onclick="askPreset('What are you currently building?')"
+                    class="px-2.5 py-1.5 border border-dashed border-[var(--border-default)] hover:border-chalk hover:bg-chalk hover:text-void font-mono text-[11px] text-secondary transition-colors cursor-pointer">
+                    Current builds?
+                </button>
+                <button type="button" onclick="askPreset('What is your tech stack?')"
+                    class="px-2.5 py-1.5 border border-dashed border-[var(--border-default)] hover:border-chalk hover:bg-chalk hover:text-void font-mono text-[11px] text-secondary transition-colors cursor-pointer">
+                    Tech stack?
+                </button>
+                <button type="button" onclick="askPreset('Are you open for internships?')"
+                    class="px-2.5 py-1.5 border border-dashed border-[var(--border-default)] hover:border-chalk hover:bg-chalk hover:text-void font-mono text-[11px] text-secondary transition-colors cursor-pointer">
+                    Open for roles?
+                </button>
+                <button type="button" onclick="askPreset('Tell me about Grocerease')"
+                    class="px-2.5 py-1.5 border border-dashed border-[var(--border-default)] hover:border-chalk hover:bg-chalk hover:text-void font-mono text-[11px] text-secondary transition-colors cursor-pointer">
+                    Grocerease?
+                </button>
+            </div>
+
+            <!-- Input -->
+            <form onsubmit="handleChatSubmit(event)"
+                class="shrink-0 p-3.5 sm:p-4 border-t border-[var(--border-default)] bg-surface flex items-center gap-2 sm:gap-2.5">
+                <label for="chatInput" class="sr-only">Ask a question</label>
+                <input id="chatInput" type="text" placeholder="Ask a question..." autocomplete="off"
+                    class="flex-1 min-w-0 h-10 bg-void border border-[var(--border-default)] focus:border-chalk px-3.5 sm:px-4 font-mono text-base sm:text-xs text-chalk placeholder:text-muted outline-none transition-colors">
+                <button type="submit"
+                    class="h-10 px-5 border border-chalk bg-chalk text-void hover:bg-void hover:text-chalk font-mono text-xs uppercase tracking-[0.1em] font-semibold transition-colors cursor-pointer">
+                    Send
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" role="status" aria-live="polite"
+        class="fixed bottom-6 right-5 sm:right-6 z-[65] px-4 py-3 border border-chalk bg-chalk text-void font-mono text-xs uppercase tracking-[0.1em] font-semibold shadow-[4px_4px_0_rgba(244,244,240,0.3)] inline-flex items-center gap-2.5 max-w-[calc(100vw-2.5rem)]">
+        <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Scripts (ordered classic tags for direct file:// & static hosting compatibility) -->
+    <script src="js/data.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/ask.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
